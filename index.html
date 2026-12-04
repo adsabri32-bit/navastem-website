@@ -1,109 +1,177 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navastem · binnenkort online</title>
-  <meta name="description" content="Navastem is binnenkort online.">
-  <!-- Tijdelijke pagina: niet opnemen in zoekmachines -->
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3b4d'/%3E%3Cg stroke='%23f4efe6' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M9 13v6M13 9v14M17 11v10M21 7v18M25 13v6'/%3E%3C/g%3E%3C/svg%3E">
-  <style>
-    :root {
-      --achtergrond: #f4efe6;
-      --tekst: #1f3b4d;
-      --zacht: #5d6f7a;
-      --accent: #c8643b;
-      --lijn: rgba(31, 59, 77, 0.14);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --achtergrond: #13202a;
-        --tekst: #f4efe6;
-        --zacht: #a9b6bd;
-        --accent: #e08a5f;
-        --lijn: rgba(244, 239, 230, 0.14);
-      }
-    }
-    * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
-    body {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      min-height: 100vh;
-      background: var(--achtergrond);
-      color: var(--tekst);
-      font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.75rem;
-      padding: 3rem 1.5rem;
-      text-align: center;
-    }
-    .golf {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      height: 56px;
-    }
-    .golf span {
-      width: 6px;
-      border-radius: 3px;
-      background: var(--accent);
-      height: 30%;
-      animation: spreek 1.6s ease-in-out infinite;
-    }
-    .golf span:nth-child(1) { animation-delay: -1.2s; }
-    .golf span:nth-child(2) { animation-delay: -0.9s; }
-    .golf span:nth-child(3) { animation-delay: -0.6s; }
-    .golf span:nth-child(4) { animation-delay: -0.3s; }
-    .golf span:nth-child(5) { animation-delay: 0s; }
-    .golf span:nth-child(6) { animation-delay: -0.45s; }
-    .golf span:nth-child(7) { animation-delay: -0.75s; }
-    @keyframes spreek {
-      0%, 100% { height: 22%; }
-      50% { height: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .golf span { animation: none; }
-      .golf span:nth-child(odd) { height: 45%; }
-      .golf span:nth-child(even) { height: 80%; }
-    }
-    h1 {
-      font-size: clamp(2.6rem, 8vw, 4.5rem);
-      font-weight: 650;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    p {
-      font-size: clamp(1.05rem, 2.6vw, 1.25rem);
-      color: var(--zacht);
-      max-width: 30ch;
-      line-height: 1.5;
-    }
-    footer {
-      padding: 1.25rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--zacht);
-      border-top: 1px solid var(--lijn);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navastem</title>
+<meta name="description" content="Navastem: waar mensen en AI elkaar verstaan. Ahmed Sabri over AI, digitale zorg en innovatie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: nachtblauw met een warme amberlijn, golfvorm als hero, één smalle kolom daaronder */
+:root{--bg:#0d1320;--panel:#141c2d;--line:#26314a;--text:#e9edf5;--muted:#9aa6bd;--accent:#f2a65a;--accent2:#6fb7c9;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="golf" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <h1>Navastem</h1>
-    <p>Binnenkort online.</p>
-  </main>
-  <footer>© 2026 Navastem</footer>
+<style>
+.top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(20px,calc((100% - 980px)/2))}
+.logo{font:700 1.2rem var(--display);letter-spacing:.04em;color:var(--text);text-decoration:none}
+.top nav{display:flex;gap:20px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.top nav a:hover{color:var(--text)}
+.hero{position:relative;overflow:hidden;height:clamp(440px,56vw,720px);background:var(--bg)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 25%;animation:zoom 2.8s cubic-bezier(.2,.7,.2,1) both;
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 50% at 86% 40%,rgba(242,166,90,.16),transparent 70%);animation:gloed 7s ease-in-out infinite alternate}
+.hero canvas{position:absolute;left:0;top:0;width:62%;height:100%;z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%);mask-image:linear-gradient(to right,#000 55%,transparent 100%)}
+.hero .kop{position:absolute;z-index:2;left:max(20px,calc((100% - 980px)/2));top:0;bottom:0;width:min(52%,520px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.8rem);font-weight:700;text-shadow:0 2px 24px rgba(6,20,40,.6);animation:op .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{color:var(--accent)}
+.hero p{color:#c9d3e4;max-width:40ch;margin:16px 0 0;font-size:clamp(.95rem,1.5vw,1.15rem);animation:op .9s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes op{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes gloed{from{opacity:.4}to{opacity:1}}
+@media (max-width:720px){
+  .hero{height:auto}
+  .hero img{position:relative;height:72vw;object-position:78% 20%}
+  .hero canvas{width:100%;height:72vw}
+  .hero .kop{position:relative;left:0;width:auto;margin-top:-18vw;padding:0 20px 28px}
+}
+</style>
+<header class="top">
+  <a class="logo" href="#top">NAVASTEM</a>
+  <nav aria-label="Hoofdmenu"><a href="#over">Over mij</a><a href="#werk">Werk</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero" id="top">
+  <img src="hero.jpg" width="1672" height="941" alt="Ahmed Sabri voor een achtergrond van geluidsgolven en een netwerk van mensen">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="kop">
+    <h1>Waar mensen en <span>AI</span> elkaar verstaan</h1>
+    <p>Ik ben Ahmed Sabri. Ik help zorgorganisaties om AI en digitale hulpmiddelen zo in te zetten dat medewerkers er iets aan hebben.</p>
+  </div>
+</section>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 20px 40px}
+section.blok{padding:64px 0 8px;display:grid;grid-template-columns:200px 1fr;gap:24px 40px}
+section.blok > h2{font-size:1.5rem;color:var(--accent);position:sticky;top:16px;align-self:start}
+.tekst{max-width:62ch}
+.tekst p{margin:0 0 1em}
+@media (max-width:720px){section.blok{grid-template-columns:1fr}section.blok > h2{position:static}}
+</style>
+<main>
+<section class="blok" id="over">
+  <h2>Over mij</h2>
+  <div class="tekst">
+    <p>Ik ben projectleider op het snijvlak van innovatie, zorg en techniek. Ik begin bij het probleem van de mensen die het werk doen en kies daarna pas de oplossing.</p>
+    <p>Mijn drijfveer is dat techniek mensen moet ondersteunen en niet andersom. Klank en melodie zijn voor mij een beeld van afstemming tussen mensen en systemen. Dat is ook de gedachte achter Navastem.</p>
+  </div>
+</section>
+
+<style>
+.kaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.kaart{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.kaart h3{font-size:1.1rem;margin-bottom:8px}
+.kaart p{margin:0;color:var(--muted);font-size:.98rem}
+</style>
+<section class="blok" id="werk">
+  <h2>Werk</h2>
+  <div class="kaarten">
+    <article class="kaart"><h3>AI-implementatie</h3><p>Microsoft Copilot en kennisassistenten uitrollen op ongeveer 80 locaties, met oog voor veiligheid en gebruik.</p></article>
+    <article class="kaart"><h3>Digitale zorg</h3><p>Van migraties naar een nieuw cliëntdossier tot portalen voor cliënten en proeftuinen met slimme technologie.</p></article>
+    <article class="kaart"><h3>Verantwoord innoveren</h3><p>Leren en uitproberen in kleine stappen, met uitleg in gewone taal voor zorgmedewerkers.</p></article>
+    <article class="kaart"><h3>Eigen projecten</h3><p>Bouwen aan een systeem waarin mensen contact maken met AI. Geluid en melodie sturen het ontwerp.</p></article>
+  </div>
+</section>
+
+<style>
+.contact{border-top:1px solid var(--line);margin-top:64px;padding-top:32px}
+.contact p{margin:0 0 .6em}
+.knop{display:inline-block;background:var(--accent);color:#1a1206;font:600 1rem var(--body);border:0;cursor:pointer;padding:12px 20px;border-radius:4px;margin-top:8px}
+.knop:hover{filter:brightness(1.08)}
+.noot{color:var(--muted);font-size:.9rem}
+form{display:flex;flex-direction:column;gap:6px;max-width:480px}
+form label{font-size:.9rem;color:var(--muted);margin-top:8px}
+form input,form textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
+form input:focus-visible,form textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+</style>
+<section class="blok contact" id="contact">
+  <h2>Contact</h2>
+  <div class="tekst">
+    <p>Een vraag, een idee of zin om samen iets te bouwen? Stuur me een bericht via het formulier.</p>
+    <form id="cf" novalidate>
+      <label for="cf-naam">Naam</label>
+      <input id="cf-naam" name="naam" type="text" autocomplete="name" required maxlength="80">
+      <label for="cf-mail">E-mailadres</label>
+      <input id="cf-mail" name="email" type="email" autocomplete="email" required maxlength="120">
+      <label for="cf-tekst">Bericht</label>
+      <textarea id="cf-tekst" name="bericht" rows="5" required maxlength="2000"></textarea>
+      <div class="hp" aria-hidden="true"><label for="cf-web">Website</label><input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label for="cf-som" id="cf-vraag">Controle: hoeveel is 3 + 4?</label>
+      <input id="cf-som" name="som" type="text" inputmode="numeric" required maxlength="3">
+      <button class="knop" type="submit">Verstuur bericht</button>
+      <p class="noot" id="cf-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer style="max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.9rem">© 2026 Ahmed Sabri</footer>
+
+<script>
+/* Zwevende punten met lijnen in de hero: een zacht netwerk dat meebeweegt met de muis */
+(function(){
+  var c=document.getElementById('net'),x=c.getContext('2d'),P=[],W=0,H=0,mx=.5,my=.5,
+      reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(46,W*H/14000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:1+Math.random()*1.6,z:.3+Math.random()*.7})}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    var ox=(mx-.5)*18,oy=(my-.5)*12;
+    for(var i=0;i<P.length;i++){var p=P[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+      for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){x.strokeStyle='rgba(242,166,90,'+(.22*(1-d/120))+')';x.lineWidth=.8;x.beginPath();x.moveTo(p.x+ox*p.z,p.y+oy*p.z);x.lineTo(q.x+ox*q.z,q.y+oy*q.z);x.stroke()}}
+      x.fillStyle='rgba(255,208,150,'+(.35+.5*p.z)+')';x.beginPath();x.arc(p.x+ox*p.z,p.y+oy*p.z,p.r,0,6.283);x.fill()}
+  }
+  function loop(){draw();requestAnimationFrame(loop)}
+  size();draw();
+  addEventListener('resize',function(){size();draw()});
+  document.querySelector('.hero').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+  if(!reduce)loop();
+})();
+</script>
+<script>
+(function(){
+  /* Zet hier het adres van je formulierdienst (bijvoorbeeld Formspree of Web3Forms) zodra de site op navastem.nl staat.
+     De dienst stuurt het bericht door naar je postvak, zodat je e-mailadres nooit in de pagina staat. */
+  var ENDPOINT='';
+  var f=document.getElementById('cf'),s=document.getElementById('cf-status'),start=Date.now();
+  var a=2+Math.floor(Math.random()*7),b=2+Math.floor(Math.random()*7);
+  document.getElementById('cf-vraag').textContent='Controle: hoeveel is '+a+' + '+b+'?';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    if(d.get('website')){return}                      /* verborgen veld ingevuld: bot */
+    if(Date.now()-start<4000){s.textContent='Dat ging erg snel. Probeer het over een paar seconden opnieuw.';return}
+    if(!d.get('naam').trim()||!/^\S+@\S+\.\S+$/.test(d.get('email'))||!d.get('bericht').trim()){s.textContent='Vul je naam, een geldig e-mailadres en een bericht in.';return}
+    if(parseInt(d.get('som'),10)!==a+b){s.textContent='De controlesom klopt niet. Probeer het nog eens.';return}
+    if(!ENDPOINT){s.textContent='Verzenden staat nog niet aan. Het formulier werkt zodra de site op navastem.nl staat en is gekoppeld aan een formulierdienst.';return}
+    s.textContent='Bezig met versturen...';
+    fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:d})
+      .then(function(r){if(!r.ok)throw 0;s.textContent='Bedankt, je bericht is verstuurd.';f.reset()})
+      .catch(function(){s.textContent='Versturen is niet gelukt. Probeer het later opnieuw.'});
+  });
+})();
+</script>
 </body>
 </html>
