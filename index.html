@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-of
 </head>
 <body>
 <style>
-.top{position:fixed;z-index:10;top:14px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(13,19,32,.5);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.top{position:fixed;z-index:10;top:14px;left:0;right:0;margin:0 auto;width:min(980px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(13,19,32,.5);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.28)}
 .logo{display:inline-flex;align-items:center;gap:11px;font:700 1.3rem var(--display);color:#fff;text-decoration:none}
 .top nav{display:flex;align-items:center;gap:4px}
 .top nav a{color:#c9d3e4;text-decoration:none;font-size:.95rem;font-weight:600;padding:9px 16px;border-radius:999px;transition:background .25s,color .25s}
@@ -30,7 +30,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-of
 .top nav a.actief{background:rgba(255,255,255,.12);color:#fff}
 .top nav a.cta{background:var(--accent);color:#1a1206;margin-left:6px}
 .top nav a.cta:hover{filter:brightness(1.1);background:var(--accent)}
-@media (max-width:560px){.top nav a:not(.cta){display:none}.top{padding-left:16px}}
+.menuknop{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);cursor:pointer;position:relative;padding:0}
+.menuknop span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,top .3s}
+.menuknop span:nth-child(1){top:16px}.menuknop span:nth-child(2){top:26px}
+.lade{position:fixed;inset:0;z-index:20;visibility:hidden;pointer-events:none;transition:visibility 0s .35s}
+.lade.open{visibility:visible;pointer-events:auto;transition:none}
+.lade .schaduw{position:absolute;inset:0;background:rgba(5,9,18,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s}
+.lade.open .schaduw{opacity:1}
+.lade nav{position:absolute;top:0;right:0;bottom:0;width:min(330px,84vw);display:flex;flex-direction:column;padding:96px 28px 32px;background:rgba(14,22,38,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-left:1px solid rgba(255,255,255,.12);box-shadow:-20px 0 60px rgba(0,0,0,.4);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.lade.open nav{transform:none}
+.lade nav a{font:700 1.7rem var(--display);color:#fff;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateX(20px);transition:opacity .4s,transform .4s,color .2s}
+.lade.open nav a{opacity:1;transform:none}
+.lade.open nav a:nth-of-type(1){transition-delay:.12s}.lade.open nav a:nth-of-type(2){transition-delay:.18s}.lade.open nav a:nth-of-type(3){transition-delay:.24s}
+.lade nav a:hover,.lade nav a.actief{color:var(--accent)}
+.lade nav a.cta{margin-top:28px;border:0;background:var(--accent);color:#1a1206;text-align:center;border-radius:999px;font-size:1.1rem;padding:15px 20px}
+.lade .sluit{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);cursor:pointer;color:#fff;font-size:1.5rem;line-height:1}
+body.menu-open{overflow:hidden}
+@media (max-width:720px){.top nav{display:none}.menuknop{display:block}.top{padding:8px 8px 8px 18px}}
+@media (min-width:721px){.lade{display:none}}
 section[id]{scroll-margin-top:90px}
 .hero{position:relative;overflow:hidden;height:clamp(440px,56vw,720px);background:var(--bg)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 25%;animation:zoom 2.8s cubic-bezier(.2,.7,.2,1) both;
@@ -47,15 +64,24 @@ section[id]{scroll-margin-top:90px}
 @keyframes gloed{from{opacity:.4}to{opacity:1}}
 @media (max-width:720px){
   .hero{height:auto}
-  .hero img{position:relative;height:72vw;object-position:78% 20%}
-  .hero canvas{width:100%;height:72vw}
-  .hero .kop{position:relative;left:0;width:auto;margin-top:-18vw;padding:0 20px 28px}
+  .hero{padding-top:64px}
+  .hero img{position:relative;height:96vw;object-position:80% 12%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 60%,transparent 100%)}
+  .hero canvas{top:64px;width:100%;height:96vw}
+  .hero .kop{position:relative;left:0;width:auto;margin-top:-26vw;padding:0 20px 36px}
 }
 </style>
 <header class="top">
   <a class="logo" href="#top" aria-label="Navastem, naar boven"><svg viewBox="12 24 392 212" width="46" height="25" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="380" y2="0"><stop offset="0" stop-color="#00B4CC"/><stop offset=".47" stop-color="#00B4CC"/><stop offset=".57" stop-color="#F2A65A"/><stop offset="1" stop-color="#F2A65A"/></linearGradient></defs><path d="M30 168 C78 168 96 48 150 48 C204 48 214 212 266 212 C304 212 306 128 340 128 L380 128" fill="none" stroke="url(#lg)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="384" cy="128" r="21" fill="#F2A65A"/></svg><span>Navastem</span></a>
   <nav aria-label="Hoofdmenu"><a href="#over">Over mij</a><a href="#werk">Werk</a><a class="cta" href="#contact">Contact</a></nav>
+  <button class="menuknop" id="menuknop" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lade"><span></span><span></span></button>
 </header>
+<div class="lade" id="lade">
+  <div class="schaduw" data-sluit></div>
+  <nav aria-label="Mobiel menu">
+    <button class="sluit" type="button" data-sluit aria-label="Sluit menu">&times;</button>
+    <a href="#over" data-sluit>Over mij</a><a href="#werk" data-sluit>Werk</a><a class="cta" href="#contact" data-sluit>Contact</a>
+  </nav>
+</div>
 <section class="hero" id="top">
   <img src="hero.jpg" width="1672" height="941" alt="Ahmed Sabri voor een achtergrond van geluidsgolven en een netwerk van mensen">
   <canvas id="net" aria-hidden="true"></canvas>
@@ -186,6 +212,17 @@ form input:focus-visible,form textarea:focus-visible{outline:2px solid var(--acc
   function spy(){var y=scrollY+140,cur=-1;secs.forEach(function(sc,i){if(sc&&sc.offsetTop<=y)cur=i});
     links.forEach(function(l,i){l.classList.toggle('actief',i===cur)})}
   addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script>
+/* Mobiel zijmenu */
+(function(){
+  var knop=document.getElementById('menuknop'),lade=document.getElementById('lade');
+  function zet(open){lade.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);knop.setAttribute('aria-expanded',open);if(open)lade.querySelector('.sluit').focus();else knop.focus()}
+  knop.addEventListener('click',function(){zet(true)});
+  lade.addEventListener('click',function(e){if(e.target.closest('[data-sluit]'))zet(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lade.classList.contains('open'))zet(false)});
+  addEventListener('resize',function(){if(innerWidth>720&&lade.classList.contains('open'))zet(false)});
 })();
 </script>
 </body>
